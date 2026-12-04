@@ -3,13 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Code Studio & Version Tracker</title>
+  <title>Code Studio &amp; Version Tracker</title>
 
-  <!-- iPadOS / PWA Optimization -->
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="CodeStudio">
-  <link rel="apple-touch-icon" href="icon.png">
 
   <style>
     :root {
@@ -23,9 +21,9 @@
       --warning: #f9e2af;
       --error: #f38ba8;
       --gutter-bg: #181825;
-      --gutter-color: #6c7086;
+      --gutter-color: #7f849c;
       --editor-font: "JetBrains Mono", Consolas, Menlo, "Courier New", monospace;
-      --line-height: 21px;
+      --line-height: 22px;
       --font-size: 13px;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -43,11 +41,11 @@
     header {
       background: var(--surface);
       border-bottom: 1px solid var(--border);
-      padding: 8px 14px;
+      padding: 6px 12px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       justify-content: space-between;
       z-index: 20;
     }
@@ -61,9 +59,9 @@
       background: var(--bg);
       color: var(--text);
       border: 1px solid var(--border);
-      padding: 6px 10px;
+      padding: 5px 9px;
       border-radius: 6px;
-      font-size: 13px;
+      font-size: 12.5px;
       font-family: inherit;
     }
     input:focus, select:focus {
@@ -76,8 +74,8 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 5px;
-      transition: all 0.15s ease;
+      gap: 4px;
+      transition: background 0.15s ease, color 0.15s ease;
     }
     button:hover:not(:disabled) { background: #313244; }
     button:disabled { opacity: 0.35; cursor: not-allowed; }
@@ -90,24 +88,24 @@
 
     .history-controls {
       display: flex;
-      gap: 4px;
+      gap: 3px;
       background: #181825;
-      padding: 3px;
-      border-radius: 8px;
+      padding: 2px;
+      border-radius: 7px;
       border: 1px solid var(--border);
     }
     .icon-btn {
-      width: 30px;
-      height: 26px;
+      width: 28px;
+      height: 24px;
       background: #2a2b3d;
       border: 1px solid #3c3e56;
-      border-radius: 6px;
+      border-radius: 5px;
       padding: 0;
       color: var(--text);
     }
     .icon-btn svg {
-      width: 15px;
-      height: 15px;
+      width: 14px;
+      height: 14px;
       fill: none;
       stroke: currentColor;
       stroke-width: 2.2;
@@ -117,7 +115,7 @@
 
     .badge {
       font-size: 11px;
-      padding: 4px 7px;
+      padding: 3px 7px;
       border-radius: 4px;
       background: #313244;
       color: var(--warning);
@@ -128,33 +126,29 @@
       display: flex;
       flex: 1;
       min-height: 0;
+      width: 100%;
       position: relative;
     }
 
-    /* Outline Sidebar */
+    /* Section & Subsection Sidebar */
     .outline-sidebar {
-      width: 230px;
+      width: 240px;
       background: #181825;
       border-right: 1px solid var(--border);
       display: flex;
       flex-direction: column;
       flex-shrink: 0;
-      transition: width 0.2s ease;
     }
-    .outline-sidebar.collapsed {
-      width: 0;
-      overflow: hidden;
-      border-right: none;
-    }
+    .outline-sidebar.collapsed { display: none; }
     .outline-controls {
       padding: 6px 8px;
       border-bottom: 1px solid var(--border);
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 5px;
       background: #1e1e2e;
     }
-    .outline-controls input {
+    .outline-controls input[type="text"] {
       width: 100%;
       padding: 4px 8px;
       font-size: 12px;
@@ -170,39 +164,35 @@
     .outline-list {
       flex: 1;
       overflow-y: auto;
-      padding: 6px 0;
+      padding: 4px 0;
     }
     .outline-item {
-      padding: 6px 10px;
+      padding: 6px 8px;
       font-size: 12px;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 6px;
+      gap: 5px;
       border-left: 3px solid transparent;
       color: var(--text);
     }
-    .outline-item:hover {
-      background: #252538;
-    }
+    .outline-item:hover { background: #252538; }
     .outline-item.active {
-      background: rgba(137, 180, 250, 0.14);
+      background: rgba(137, 180, 250, 0.25);
       border-left-color: var(--accent);
-      color: var(--accent);
+      color: #ffffff;
       font-weight: 600;
     }
     .outline-item.sub {
-      padding-left: 22px;
+      padding-left: 18px;
       font-size: 11.5px;
       color: var(--muted);
     }
-    .outline-item.sub.active {
-      color: var(--accent);
-    }
+    .outline-item.sub.active { color: #ffffff; }
     .outline-tag {
       font-family: var(--editor-font);
-      font-size: 10px;
+      font-size: 9.5px;
       padding: 1px 4px;
       border-radius: 3px;
       background: #2a2b3d;
@@ -235,29 +225,30 @@
 
     .pane-header {
       background: #181825;
-      padding: 6px 12px;
+      padding: 5px 10px;
       font-size: 12px;
       color: var(--muted);
       border-bottom: 1px solid var(--border);
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       flex-shrink: 0;
     }
 
-    /* Workspace & Line Number Gutter */
+    /* CSS Grid Workspace: Fixed Gutter + Fluid Editor */
     .editor-workspace {
-      display: flex;
+      display: grid;
+      grid-template-columns: 68px 1fr;
       flex: 1;
+      min-height: 0;
       position: relative;
       overflow: hidden;
       background: #181825;
       user-select: text;
     }
     .gutter {
-      width: 68px;
-      padding: 12px 0;
+      padding: 10px 0;
       background: var(--gutter-bg);
       border-right: 1px solid var(--border);
       font-family: var(--editor-font);
@@ -265,51 +256,82 @@
       line-height: var(--line-height);
       user-select: none;
       overflow: hidden;
-      flex-shrink: 0;
+      z-index: 3;
     }
     .gutter-row {
       display: flex;
       align-items: center;
       height: var(--line-height);
-      padding: 0 6px 0 8px;
-      gap: 6px;
+      padding: 0 6px 0 6px;
+      gap: 5px;
       cursor: pointer;
+      border-left: 3px solid transparent;
     }
     .gutter-row:hover .line-num { color: var(--accent); }
     .line-circle {
-      width: 13px;
-      height: 13px;
+      width: 12px;
+      height: 12px;
       border-radius: 50%;
-      border: 1.5px solid #4a4d68;
+      border: 1.5px solid #585b70;
       background: transparent;
-      transition: all 0.15s ease;
       flex-shrink: 0;
     }
-    .gutter-row:hover .line-circle { border-color: var(--accent); }
     .gutter-row.selected .line-circle {
       background: var(--error);
       border-color: var(--error);
-      box-shadow: 0 0 6px rgba(243, 139, 168, 0.4);
     }
     .line-num {
       flex: 1;
       text-align: right;
       color: var(--gutter-color);
+      font-size: 12px;
     }
-    .gutter-row.selected { background: rgba(243, 139, 168, 0.15); }
+    .gutter-row.selected { background: rgba(243, 139, 168, 0.16); }
     .gutter-row.selected .line-num { color: var(--error); font-weight: bold; }
-    .gutter-row.active-section-line { background: rgba(137, 180, 250, 0.12); }
-    .gutter-row.active-section-line .line-num { color: var(--accent); font-weight: bold; }
-
-    .textarea-wrapper {
-      position: relative;
-      flex: 1;
-      height: 100%;
-      overflow: hidden;
+    .gutter-row.in-selected-section {
+      background: rgba(137, 180, 250, 0.28);
+      border-left-color: var(--accent);
     }
-    textarea {
+    .gutter-row.in-selected-section .line-num {
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    .code-area-wrap {
+      position: relative;
       width: 100%;
       height: 100%;
+      min-width: 0;
+      overflow: hidden;
+      background: #181825;
+    }
+    .line-highlight-backdrop {
+      position: absolute;
+      inset: 0;
+      padding: 10px 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 1;
+    }
+    .bg-line {
+      height: var(--line-height);
+      width: 100%;
+    }
+    .bg-line.active-sec-bg {
+      background: rgba(137, 180, 250, 0.18);
+      border-top: 1px solid rgba(137, 180, 250, 0.4);
+      border-bottom: 1px solid rgba(137, 180, 250, 0.4);
+    }
+    .bg-line.active-sec-mid {
+      background: rgba(137, 180, 250, 0.14);
+    }
+
+    textarea {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      min-width: 0;
       background: transparent;
       color: var(--text);
       border: none;
@@ -317,27 +339,29 @@
       font-family: var(--editor-font);
       font-size: var(--font-size);
       line-height: var(--line-height);
-      padding: 12px 14px;
+      padding: 10px 12px;
       outline: none;
       tab-size: 2;
       white-space: pre;
       overflow: auto;
-      word-break: normal;
+    }
+    textarea::selection {
+      background: rgba(137, 180, 250, 0.45);
+      color: #ffffff;
     }
 
-    /* Floating Multi-line Delete Action Banner */
     .selection-action-bar {
       position: absolute;
-      bottom: 20px;
-      left: 80px;
+      bottom: 16px;
+      left: 78px;
       background: #1e1e2e;
       border: 1px solid var(--error);
       box-shadow: 0 4px 20px rgba(0,0,0,0.6);
-      padding: 6px 14px;
+      padding: 6px 12px;
       border-radius: 8px;
       display: none;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       z-index: 40;
     }
     .selection-action-bar span { font-size: 12px; color: var(--text); font-weight: 500; }
@@ -345,17 +369,16 @@
       background: var(--error);
       color: #11111b;
       border: none;
-      padding: 5px 12px;
+      padding: 4px 10px;
       font-size: 12px;
       font-weight: bold;
       border-radius: 4px;
     }
 
-    /* Find & Replace Floating Panel */
     .search-panel {
       position: absolute;
-      top: 38px;
-      right: 14px;
+      top: 34px;
+      right: 12px;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 8px;
@@ -365,23 +388,22 @@
       gap: 6px;
       box-shadow: 0 6px 24px rgba(0,0,0,0.5);
       z-index: 50;
-      width: 340px;
+      width: 330px;
     }
-    .search-row { display: flex; gap: 6px; align-items: center; }
-    .search-row input { flex: 1; padding: 5px 8px; font-size: 12px; }
+    .search-row { display: flex; gap: 5px; align-items: center; }
+    .search-row input { flex: 1; padding: 4px 8px; font-size: 12px; }
     .search-row button { padding: 4px 8px; font-size: 11px; }
     .search-stats {
       font-size: 11px;
       color: var(--muted);
-      min-width: 48px;
+      min-width: 44px;
       text-align: center;
       font-family: var(--editor-font);
     }
 
-    /* Drive File Manager Modal */
     .modal-backdrop {
       position: fixed;
-      top: 0; left: 0; width: 100vw; height: 100vh;
+      inset: 0;
       background: rgba(0, 0, 0, 0.7);
       backdrop-filter: blur(3px);
       display: none;
@@ -398,26 +420,24 @@
       max-height: 80vh;
       display: flex;
       flex-direction: column;
-      box-shadow: 0 8px 30px rgba(0,0,0,0.6);
       overflow: hidden;
     }
     .modal-header {
-      padding: 12px 18px;
+      padding: 12px 16px;
       border-bottom: 1px solid var(--border);
       display: flex;
       justify-content: space-between;
       align-items: center;
       background: #1e1e2e;
     }
-    .modal-body { padding: 12px 18px; overflow-y: auto; flex: 1; }
+    .modal-body { padding: 12px 16px; overflow-y: auto; flex: 1; }
     .drive-file-table { width: 100%; border-collapse: collapse; font-size: 12px; }
     .drive-file-table th, .drive-file-table td {
       padding: 8px 10px;
       text-align: left;
       border-bottom: 1px solid var(--border);
     }
-    .drive-file-table th { color: var(--muted); font-weight: 600; }
-    .drive-file-table tr:hover { background: rgba(255, 255, 255, 0.03); }
+    .drive-file-table th { color: var(--muted); }
     .btn-edit { background: #313244; color: var(--accent); border: 1px solid var(--accent); padding: 3px 8px; font-size: 11px; }
     .btn-delete { background: #313244; color: var(--error); border: 1px solid var(--error); padding: 3px 8px; font-size: 11px; }
 
@@ -430,15 +450,49 @@
     #status { font-size: 12px; color: var(--success); margin-left: 4px; }
     .pos-indicator { font-family: var(--editor-font); font-size: 11px; color: var(--gutter-color); }
     .preview-banner {
-      background: #313244;
-      color: var(--warning);
-      font-size: 11px;
-      padding: 4px 10px;
+      background: #2a2b3d;
+      color: var(--accent);
+      font-size: 11.5px;
+      padding: 5px 10px;
       display: none;
       justify-content: space-between;
       align-items: center;
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid var(--accent);
     }
+
+    .console-drawer {
+      background: #11111b;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      height: 120px;
+      flex-shrink: 0;
+    }
+    .console-drawer.collapsed { height: 26px; }
+    .console-header {
+      height: 26px;
+      padding: 0 10px;
+      background: #181825;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .console-logs {
+      flex: 1;
+      overflow-y: auto;
+      padding: 5px 10px;
+      font-family: var(--editor-font);
+      font-size: 11px;
+      user-select: text;
+    }
+    .log-entry { padding: 2px 0; border-bottom: 1px solid rgba(56, 56, 80, 0.35); white-space: pre-wrap; }
+    .log-entry.error { color: var(--error); }
+    .log-entry.warn { color: var(--warning); }
+    .log-entry.log { color: var(--text); }
   </style>
 </head>
 <body>
@@ -446,7 +500,7 @@
   <header>
     <div class="header-group">
       <button id="toggleOutlineBtn" class="active-toggle" title="Toggle Section Navigator">☰ Sections</button>
-      <input type="text" id="baseFileName" value="app" style="width: 95px;" title="Project base name">
+      <input type="text" id="baseFileName" value="app" style="width: 85px;" title="Project base name">
       <span class="badge" id="versionBadge">v1.0</span>
       <button class="mini-btn" id="bumpMinorBtn" title="Increment minor version (+0.1)">+0.1</button>
       <button class="mini-btn" id="bumpMajorBtn" title="Increment major version (+1.0)">+1.0</button>
@@ -460,12 +514,13 @@
         </button>
       </div>
 
-      <button class="danger mini-btn" id="resetCodeBtn" title="Clear all editor code">Reset</button>
+      <button class="mini-btn" id="formatCodeBtn" title="Clean up line breaks">Format</button>
+      <button class="danger mini-btn" id="resetCodeBtn" title="Clear editor and cached draft">Reset</button>
     </div>
 
     <div class="header-group">
       <button class="mini-btn" id="downloadBtn" title="Download HTML file">Download</button>
-      <input type="password" id="gasUrl" placeholder="Apps Script URL" style="width: 145px;">
+      <input type="password" id="gasUrl" placeholder="Apps Script URL" style="width: 135px;">
       <button id="saveDriveBtn">Sync Drive</button>
       <button class="primary" id="manageDriveBtn">Files</button>
       <span id="status"></span>
@@ -473,27 +528,28 @@
   </header>
 
   <main>
-    <!-- Section & Subsection Side Menu -->
     <aside class="outline-sidebar" id="outlineSidebar">
       <div class="pane-header">
-        <span>Sections & Subsections</span>
-        <span id="sectionCountBadge" style="font-size: 11px; color: var(--accent);">0</span>
+        <span>Sections</span>
+        <div style="display:flex; gap:4px; align-items:center;">
+          <button class="mini-btn primary" id="insertMarkerBtn" title="Insert @section or > @sub marker">+ Sec</button>
+          <span id="sectionCountBadge" style="font-size: 11px; color: var(--accent);">0</span>
+        </div>
       </div>
       <div class="outline-controls">
         <input type="text" id="outlineFilter" placeholder="Filter sections...">
-        <label class="isolate-toggle-label" title="Show only the selected HTML section inside the Sandbox">
+        <label class="isolate-toggle-label">
           <input type="checkbox" id="isolateSectionChk">
-          <span>Isolate selected in Sandbox</span>
+          <span>Isolate in Sandbox</span>
         </label>
       </div>
       <div class="outline-list" id="outlineList"></div>
     </aside>
 
-    <!-- Code Editor Pane -->
     <section class="editor-pane" id="editorPane">
       <div class="pane-header">
         <span id="resolvedName">app_v1.0.html</span>
-        <div style="display: flex; gap: 6px; align-items: center;">
+        <div style="display: flex; gap: 5px; align-items: center;">
           <span class="pos-indicator" id="cursorPos">Ln 1, Col 1</span>
           <button id="searchToggleBtn" class="mini-btn">Find</button>
           <button id="gotoLineBtn" class="mini-btn">Line</button>
@@ -501,13 +557,12 @@
         </div>
       </div>
 
-      <!-- Floating Find / Replace Box -->
       <div class="search-panel" id="searchPanel">
         <div class="search-row">
           <input type="text" id="findInput" placeholder="Find (Enter = Next, Shift+Enter = Prev)...">
           <span class="search-stats" id="searchCount">0/0</span>
-          <button id="findPrevBtn" title="Previous match (Shift+Enter)">▲</button>
-          <button id="findNextBtn" title="Next match (Enter)">▼</button>
+          <button id="findPrevBtn" title="Previous match">▲</button>
+          <button id="findNextBtn" title="Next match">▼</button>
           <button id="closeSearchBtn" style="color: var(--error);">✕</button>
         </div>
         <div class="search-row">
@@ -519,11 +574,11 @@
 
       <div class="editor-workspace">
         <div class="gutter" id="lineGutter"></div>
-        <div class="textarea-wrapper">
+        <div class="code-area-wrap">
+          <div class="line-highlight-backdrop" id="lineHighlightBackdrop" aria-hidden="true"></div>
           <textarea id="codeEditor" spellcheck="false" placeholder="<!-- Paste or write HTML/CSS/JS code here -->"></textarea>
         </div>
 
-        <!-- Floating Multi-Line Delete Prompt -->
         <div class="selection-action-bar" id="selectionActionBar">
           <span id="selectedLinesMsg">0 lines selected</span>
           <button class="delete-lines-btn" id="confirmDeleteLinesBtn">Delete Lines</button>
@@ -532,24 +587,30 @@
       </div>
     </section>
 
-    <!-- Sandboxed Preview Pane -->
     <section class="preview-pane" id="previewPane">
       <div class="pane-header">
         <span>Sandboxed Live Preview</span>
-        <div style="display: flex; gap: 5px;">
-          <button class="mini-btn" id="showFullPreviewBtn" style="display:none; color: var(--warning);">Show Full Page</button>
-          <button class="mini-btn" id="toggleSplitBtn" title="Toggle Preview Width">Expand</button>
-        </div>
+        <button class="mini-btn" id="toggleSplitBtn">Expand</button>
       </div>
       <div class="preview-banner" id="previewBanner">
-        <span id="previewBannerText">Focused on section</span>
-        <button class="mini-btn" id="clearSectionFocusBtn">Reset View</button>
+        <span id="previewBannerText">Highlighted section</span>
+        <button class="mini-btn" id="clearSectionFocusBtn">Clear</button>
       </div>
       <iframe id="previewFrame" sandbox="allow-scripts allow-modals allow-forms allow-same-origin"></iframe>
+
+      <div class="console-drawer collapsed" id="consoleDrawer">
+        <div class="console-header" id="consoleToggleHeader">
+          <span>Console (<span id="consoleCount">0</span>)</span>
+          <div style="display: flex; gap: 6px; align-items: center;">
+            <button class="mini-btn" id="clearConsoleBtn">Clear</button>
+            <span id="consoleToggleIcon">▲</span>
+          </div>
+        </div>
+        <div class="console-logs" id="consoleLogs"></div>
+      </div>
     </section>
   </main>
 
-  <!-- Drive Files Manager Modal -->
   <div class="modal-backdrop" id="driveModal">
     <div class="modal-card">
       <div class="modal-header">
@@ -574,22 +635,22 @@
   </div>
 
   <script>
+    const END_SCRIPT = "</" + "script>";
     let major = 1;
     let minor = 0;
     let currentFileId = null;
 
-    // Core Elements
     const baseNameInput = document.getElementById("baseFileName");
     const versionBadge = document.getElementById("versionBadge");
     const resolvedName = document.getElementById("resolvedName");
     const codeEditor = document.getElementById("codeEditor");
     const lineGutter = document.getElementById("lineGutter");
+    const lineHighlightBackdrop = document.getElementById("lineHighlightBackdrop");
     const previewFrame = document.getElementById("previewFrame");
     const gasUrlInput = document.getElementById("gasUrl");
     const statusText = document.getElementById("status");
     const cursorPos = document.getElementById("cursorPos");
 
-    // Outline Elements
     const outlineSidebar = document.getElementById("outlineSidebar");
     const outlineList = document.getElementById("outlineList");
     const outlineFilter = document.getElementById("outlineFilter");
@@ -601,7 +662,12 @@
     let parsedSections = [];
     let selectedSection = null;
 
-    // Search Elements
+    const consoleDrawer = document.getElementById("consoleDrawer");
+    const consoleLogs = document.getElementById("consoleLogs");
+    const consoleCount = document.getElementById("consoleCount");
+    const consoleToggleIcon = document.getElementById("consoleToggleIcon");
+    let logCounter = 0;
+
     const searchPanel = document.getElementById("searchPanel");
     const findInput = document.getElementById("findInput");
     const replaceInput = document.getElementById("replaceInput");
@@ -609,7 +675,30 @@
     let matchIndices = [];
     let currentMatchIndex = -1;
 
-    // Undo / Redo History Stack
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    // Format helper
+    document.getElementById("formatCodeBtn").addEventListener("click", () => {
+      let src = codeEditor.value;
+      if (!src.trim()) return;
+      src = src
+        .replace(/>\s*</g, ">\n<")
+        .replace(/;\s*(?=(?:const|let|var|function|if|for|return)\b)/g, ";\n");
+      codeEditor.value = src;
+      parseOutline();
+      updateLineNumbers();
+      updatePreview();
+      pushHistory();
+      showStatus("Formatted lines");
+    });
+
+    // Undo / Redo history
     const undoStack = [];
     const redoStack = [];
     let isPerformingHistoryAction = false;
@@ -633,8 +722,8 @@
     function applyHistoryState(content) {
       isPerformingHistoryAction = true;
       codeEditor.value = content;
-      updateLineNumbers();
       parseOutline();
+      updateLineNumbers();
       updatePreview();
       updateCursorInfo();
       isPerformingHistoryAction = false;
@@ -657,7 +746,6 @@
       }
     });
 
-    // Version Bumping & Download
     document.getElementById("bumpMinorBtn").addEventListener("click", () => {
       minor++;
       updateVersionDisplay();
@@ -680,24 +768,22 @@
       showStatus(`Downloaded ${resolvedName.textContent}`);
     });
 
-    // Reset Full Code
     document.getElementById("resetCodeBtn").addEventListener("click", () => {
-      if (codeEditor.value.trim().length === 0) return;
-      if (confirm("Clear the entire editor?")) {
+      if (confirm("Clear editor and saved draft?")) {
         codeEditor.value = "";
+        localStorage.removeItem("codestudio_autosave");
         currentFileId = null;
         selectedSection = null;
         previewBanner.style.display = "none";
         clearLineSelection();
-        updateLineNumbers();
         parseOutline();
+        updateLineNumbers();
         updatePreview();
         pushHistory();
-        showStatus("Code cleared");
+        showStatus("Editor and draft cleared");
       }
     });
 
-    // Toggle Outline & Preview Expand
     document.getElementById("toggleOutlineBtn").addEventListener("click", (e) => {
       outlineSidebar.classList.toggle("collapsed");
       e.currentTarget.classList.toggle("active-toggle");
@@ -709,19 +795,58 @@
       e.currentTarget.textContent = isHidden ? "Split View" : "Expand";
     });
 
-    // ==========================================
-    // SECTION & SUBSECTION PARSER + SANDBOX SYNC
-    // ==========================================
+    document.getElementById("insertMarkerBtn").addEventListener("click", () => {
+      const name = prompt("Section name (start with '>' for subsection, e.g. > Controls):");
+      if (!name || !name.trim()) return;
+      const isSub = name.trim().startsWith(">");
+      const cleanTitle = name.trim().replace(/^>\s*/, "");
+      const tag = isSub ? "@sub" : "@section";
+
+      const beforeText = codeEditor.value.substring(0, codeEditor.selectionStart);
+      const insideScript = (beforeText.lastIndexOf("<script") > beforeText.lastIndexOf(END_SCRIPT));
+      const insideStyle = (beforeText.lastIndexOf("<style") > beforeText.lastIndexOf("</style>"));
+
+      let marker = `<!-- ${tag} ${cleanTitle} -->\n`;
+      if (insideScript) marker = `// ${tag} ${cleanTitle}\n`;
+      else if (insideStyle) marker = `/* ${tag} ${cleanTitle} */\n`;
+
+      const pos = codeEditor.selectionStart;
+      codeEditor.setRangeText(marker, pos, pos, "end");
+      parseOutline();
+      updateLineNumbers();
+      pushHistory();
+      codeEditor.focus();
+    });
+
+    // Section & Subsection Parser
+    function findClosingTagLine(lines, startIdx, tagName) {
+      const openRe = new RegExp("<" + tagName + "\\b", "gi");
+      const closeRe = new RegExp("</" + tagName + "\\s*>", "gi");
+      let depth = 0;
+      for (let i = startIdx; i < lines.length; i++) {
+        const opens = (lines[i].match(openRe) || []).length;
+        const closes = (lines[i].match(closeRe) || []).length;
+        depth += opens - closes;
+        if (depth <= 0 && i >= startIdx) {
+          return i + 1;
+        }
+      }
+      return null;
+    }
+
     function parseOutline() {
       const lines = codeEditor.value.split("\n");
       const sections = [];
 
-      const majorTagRegex = /<(header|nav|main|section|article|aside|footer)\b([^>]*)>/i;
+      const customMarkerRegex = /(?:<!--|\/\*|\/\/)\s*@(section|sub)\s+(.+?)(?:\s*-->|\s*\*\/)?$/i;
+      const majorTagRegex = /<(header|nav|main|section|article|aside|footer|style|script)\b([^>]*)>/i;
       const headingRegex = /<(h[1-4])\b([^>]*)>(.*?)<\/\1>/i;
-      const idDivRegex = /<(div|form|dialog|table)\b[^>]*\bid=["']([^"']+)["'][^>]*>/i;
+      const idDivRegex = /<(div|form|dialog|table|ul|ol|button|canvas|svg)\b[^>]*\bid=["']([^"']+)["'][^>]*>/i;
+      const classDivRegex = /<(div|form|dialog|table)\b[^>]*\bclass=["']([^"']+)["'][^>]*>/i;
       const htmlCommentRegex = /<!--\s*(={2,}|-{2,}|#)?\s*(.+?)\s*(={2,}|-{2,})?\s*-->/;
       const cssCommentRegex = /\/\*\s*(={2,}|-{2,})?\s*(.+?)\s*(={2,}|-{2,})?\s*\*\//;
       const jsFuncRegex = /^\s*(?:async\s+)?function\s+([a-zA-Z0-9_$]+)\s*\(/;
+      const jsArrowRegex = /^\s*(?:const|let|var)\s+([a-zA-Z0-9_$]+)\s*=\s*(?:async\s*)?\([^)]*\)\s*=>/;
       const jsClassRegex = /^\s*class\s+([a-zA-Z0-9_$]+)/;
       const jsMarkerRegex = /^\s*\/\/\s*(#{1,2})\s+(.+)/;
 
@@ -730,27 +855,38 @@
         const line = rawLine.trim();
         if (!line) return;
 
-        // 1. HTML Structural Tags (<section>, <header>, etc.)
+        const customMatch = line.match(customMarkerRegex);
+        if (customMatch) {
+          sections.push({
+            line: lineNum,
+            level: customMatch[1].toLowerCase() === "sub" ? "sub" : "section",
+            tag: customMatch[1].toUpperCase(),
+            title: customMatch[2].trim()
+          });
+          return;
+        }
+
         const majorMatch = line.match(majorTagRegex);
         if (majorMatch) {
           const tag = majorMatch[1].toLowerCase();
           const attrs = majorMatch[2];
           const idMatch = attrs.match(/\bid=["']([^"']+)["']/i);
           const classMatch = attrs.match(/\bclass=["']([^"']+)["']/i);
-          const label = idMatch ? `#${idMatch[1]}` : (classMatch ? `.${classMatch[1].split(/\s+/)[0]}` : `<${tag}>`);
+          const firstClass = classMatch ? classMatch[1].trim().split(/\s+/)[0] : null;
+          const label = idMatch ? ("#" + idMatch[1]) : (firstClass ? ("." + firstClass) : ("<" + tag + ">"));
           sections.push({
             line: lineNum,
-            level: tag === "section" || tag === "main" || tag === "header" || tag === "footer" ? "section" : "sub",
+            exactEndLine: findClosingTagLine(lines, idx, tag),
+            level: (tag === "section" || tag === "main" || tag === "header" || tag === "footer" || tag === "style" || tag === "script") ? "section" : "sub",
             tag: tag.toUpperCase(),
             title: label,
             htmlTag: tag,
             htmlId: idMatch ? idMatch[1] : null,
-            htmlClass: classMatch ? classMatch[1].split(/\s+/)[0] : null
+            htmlClass: firstClass
           });
           return;
         }
 
-        // 2. HTML Headings (<h1> - <h4>)
         const headMatch = line.match(headingRegex);
         if (headMatch) {
           const hTag = headMatch[1].toLowerCase();
@@ -759,7 +895,8 @@
           if (textOnly) {
             sections.push({
               line: lineNum,
-              level: hTag === "h1" || hTag === "h2" ? "section" : "sub",
+              exactEndLine: lineNum,
+              level: (hTag === "h1" || hTag === "h2") ? "section" : "sub",
               tag: hTag.toUpperCase(),
               title: textOnly,
               htmlTag: hTag,
@@ -770,23 +907,39 @@
           }
         }
 
-        // 3. Containers with explicit id="..."
         const idDivMatch = line.match(idDivRegex);
         if (idDivMatch) {
+          const tag = idDivMatch[1].toLowerCase();
           sections.push({
             line: lineNum,
+            exactEndLine: findClosingTagLine(lines, idx, tag),
             level: "sub",
-            tag: idDivMatch[1].toUpperCase(),
-            title: `#${idDivMatch[2]}`,
-            htmlTag: idDivMatch[1].toLowerCase(),
+            tag: tag.toUpperCase(),
+            title: "#" + idDivMatch[2],
+            htmlTag: tag,
             htmlId: idDivMatch[2]
           });
           return;
         }
 
-        // 4. HTML / CSS Section Comments
+        const classDivMatch = line.match(classDivRegex);
+        if (classDivMatch) {
+          const tag = classDivMatch[1].toLowerCase();
+          const firstClass = classDivMatch[2].trim().split(/\s+/)[0];
+          sections.push({
+            line: lineNum,
+            exactEndLine: findClosingTagLine(lines, idx, tag),
+            level: "sub",
+            tag: tag.toUpperCase(),
+            title: "." + firstClass,
+            htmlTag: tag,
+            htmlClass: firstClass
+          });
+          return;
+        }
+
         const htmlCom = line.match(htmlCommentRegex);
-        if (htmlCom && htmlCom[2].length < 45 && !htmlCom[2].startsWith("eslint")) {
+        if (htmlCom && htmlCom[2].length < 55 && !htmlCom[2].startsWith("eslint")) {
           const isSub = htmlCom[1] && htmlCom[1].startsWith("-");
           sections.push({
             line: lineNum,
@@ -798,7 +951,7 @@
         }
 
         const cssCom = line.match(cssCommentRegex);
-        if (cssCom && cssCom[2].length < 45) {
+        if (cssCom && cssCom[2].length < 55) {
           const isSub = cssCom[1] && cssCom[1].startsWith("-");
           sections.push({
             line: lineNum,
@@ -809,7 +962,6 @@
           return;
         }
 
-        // 5. JS Classes, Functions & Comment Markers
         const jsMark = line.match(jsMarkerRegex);
         if (jsMark) {
           sections.push({
@@ -832,18 +984,49 @@
           return;
         }
 
-        const jsFn = line.match(jsFuncRegex);
+        const jsFn = line.match(jsFuncRegex) || line.match(jsArrowRegex);
         if (jsFn) {
           sections.push({
             line: lineNum,
             level: "sub",
             tag: "FN",
-            title: `${jsFn[1]}()`
+            title: jsFn[1] + "()"
           });
         }
       });
 
+      for (let i = 0; i < sections.length; i++) {
+        const curr = sections[i];
+        if (curr.exactEndLine && curr.exactEndLine >= curr.line) {
+          curr.endLine = curr.exactEndLine;
+          continue;
+        }
+        let endLine = lines.length;
+        for (let j = i + 1; j < sections.length; j++) {
+          if (curr.level === "section" && sections[j].level === "section") {
+            endLine = sections[j].line - 1;
+            break;
+          }
+          if (curr.level === "sub") {
+            endLine = sections[j].line - 1;
+            break;
+          }
+        }
+        curr.endLine = Math.max(curr.line, endLine);
+      }
+
       parsedSections = sections;
+
+      if (selectedSection) {
+        const refreshed = parsedSections.find(
+          s => s.title === selectedSection.title && s.tag === selectedSection.tag && s.line === selectedSection.line
+        ) || parsedSections.find(
+          s => s.title === selectedSection.title && s.tag === selectedSection.tag
+        );
+        selectedSection = refreshed || null;
+        if (!selectedSection) previewBanner.style.display = "none";
+      }
+
       renderOutlineList();
     }
 
@@ -857,32 +1040,51 @@
       outlineList.innerHTML = "";
 
       if (filtered.length === 0) {
-        outlineList.innerHTML = `<div style="padding: 12px; font-size: 11px; color: var(--gutter-color);">No sections detected yet. Add &lt;section&gt;, &lt;h1&gt;-&lt;h4&gt;, id="...", or JS functions.</div>`;
+        outlineList.innerHTML = `<div style="padding: 10px; font-size: 11px; color: var(--gutter-color);">No sections found. Use <b>+ Sec</b> or add &lt;section&gt;, &lt;h1&gt;-&lt;h4&gt;, id="...", class="...", or functions.</div>`;
         return;
       }
 
       filtered.forEach(sec => {
         const item = document.createElement("div");
-        const isActive = selectedSection && selectedSection.line === sec.line;
+        const isActive = selectedSection && selectedSection.line === sec.line && selectedSection.title === sec.title;
         item.className = `outline-item ${sec.level === "sub" ? "sub" : ""} ${isActive ? "active" : ""}`;
         item.innerHTML = `
-          <span class="outline-tag">${sec.tag}</span>
-          <span class="outline-title" title="${sec.title}">${sec.title}</span>
-          <span class="outline-line">:${sec.line}</span>
+          <span class="outline-tag">${escapeHtml(sec.tag)}</span>
+          <span class="outline-title" title="${escapeHtml(sec.title)}">${escapeHtml(sec.title)}</span>
+          <span class="outline-line">${sec.line}-${sec.endLine}</span>
         `;
         item.addEventListener("click", () => selectSection(sec));
         outlineList.appendChild(item);
       });
     }
 
+    function selectSectionRangeInEditor(sec) {
+      const lines = codeEditor.value.split("\n");
+      let startChar = 0;
+      for (let i = 0; i < sec.line - 1; i++) {
+        startChar += lines[i].length + 1;
+      }
+      let endChar = startChar;
+      for (let i = sec.line - 1; i < sec.endLine && i < lines.length; i++) {
+        endChar += lines[i].length + (i < sec.endLine - 1 ? 1 : 0);
+      }
+
+      codeEditor.focus();
+      codeEditor.setSelectionRange(startChar, endChar);
+      codeEditor.scrollTop = Math.max(0, (sec.line - 3) * 22);
+      lineGutter.scrollTop = codeEditor.scrollTop;
+      lineHighlightBackdrop.scrollTop = codeEditor.scrollTop;
+      updateCursorInfo();
+    }
+
     function selectSection(sec) {
       selectedSection = sec;
       renderOutlineList();
-      goToLine(sec.line, false); // Jump editor without stealing focus awkwardly
+      selectSectionRangeInEditor(sec);
       updateLineNumbers();
 
       previewBanner.style.display = "flex";
-      previewBannerText.textContent = `${isolateSectionChk.checked ? "Isolated" : "Focused"}: ${sec.title} (Ln ${sec.line})`;
+      previewBannerText.textContent = `${isolateSectionChk.checked ? "Isolated" : "Highlighted"}: ${sec.title} (Ln ${sec.line}–${sec.endLine})`;
       updatePreview();
     }
 
@@ -897,62 +1099,168 @@
     outlineFilter.addEventListener("input", renderOutlineList);
     isolateSectionChk.addEventListener("change", () => {
       if (selectedSection) {
-        previewBannerText.textContent = `${isolateSectionChk.checked ? "Isolated" : "Focused"}: ${selectedSection.title} (Ln ${selectedSection.line})`;
+        previewBannerText.textContent = `${isolateSectionChk.checked ? "Isolated" : "Highlighted"}: ${selectedSection.title} (Ln ${selectedSection.line}–${selectedSection.endLine})`;
         updatePreview();
       }
     });
 
-    // Injects sandbox helper script so selecting a section highlights/scrolls or isolates it in preview
-    function buildSandboxedHtml(rawHtml) {
-      if (!selectedSection) return rawHtml;
+    function annotateHtmlWithLineNumbers(rawHtml) {
+      const lines = rawHtml.split("\n");
+      let insideScript = false;
+      let insideStyle = false;
+      const voidOrMetaTags = new Set(["html", "head", "meta", "title", "link", "style", "script", "base", "br", "hr", "source", "track", "wbr"]);
 
-      const helperScript = `
-        <script>
-          window.addEventListener("DOMContentLoaded", () => {
-            const targetId = ${JSON.stringify(selectedSection.htmlId || "")};
-            const targetTag = ${JSON.stringify(selectedSection.htmlTag || "")};
-            const targetClass = ${JSON.stringify(selectedSection.htmlClass || "")};
-            const targetText = ${JSON.stringify(selectedSection.textMatch || "")};
-            const isolateMode = ${JSON.stringify(isolateSectionChk.checked)};
+      return lines.map((line, idx) => {
+        const lineNum = idx + 1;
+        const lower = line.toLowerCase();
 
-            let el = null;
-            if (targetId) {
-              el = document.getElementById(targetId);
-            } else if (targetTag && targetClass) {
-              el = document.querySelector(targetTag + "." + targetClass);
-            } else if (targetTag && targetText) {
-              el = Array.from(document.querySelectorAll(targetTag)).find(n => n.textContent.trim().includes(targetText));
-            } else if (targetTag) {
-              el = document.querySelector(targetTag);
-            }
+        if (lower.includes("<script")) insideScript = true;
+        if (lower.includes("<style")) insideStyle = true;
 
-            if (el) {
-              if (isolateMode) {
-                Array.from(document.body.children).forEach(child => {
-                  if (!child.contains(el) && child !== el && child.tagName !== "SCRIPT" && child.tagName !== "STYLE") {
-                    child.style.display = "none";
-                  }
-                });
-              }
-              el.scrollIntoView({ behavior: "smooth", block: "center" });
-              const prevOutline = el.style.outline;
-              el.style.outline = "2px solid #89b4fa";
-              el.style.outlineOffset = "3px";
-              setTimeout(() => { el.style.outline = prevOutline; }, 2200);
-            }
+        let out = line;
+        if (!insideScript && !insideStyle) {
+          out = line.replace(/<([a-zA-Z][a-zA-Z0-9-]*)\b([^>]*?)(\/?)>/g, (full, tag, attrs, slash) => {
+            const t = tag.toLowerCase();
+            if (voidOrMetaTags.has(t) || attrs.includes("data-cs-line=")) return full;
+            return `<${tag}${attrs} data-cs-line="${lineNum}"${slash}>`;
           });
-        <\/script>
-      `;
+        }
 
-      if (rawHtml.includes("</body>")) {
-        return rawHtml.replace("</body>", `${helperScript}</body>`);
-      }
-      return rawHtml + helperScript;
+        if (lower.includes(END_SCRIPT)) insideScript = false;
+        if (lower.includes("</style>")) insideStyle = false;
+        return out;
+      }).join("\n");
     }
 
-    // ==========================================
-    // LINE SELECTION & GUTTER
-    // ==========================================
+    function buildSandboxedHtml(rawHtml) {
+      const consoleBridge = `<script>(function(){const s=(t,a)=>{try{window.parent.postMessage({source:"codestudio-sandbox",type:t,message:Array.from(a).map(x=>typeof x==="object"?JSON.stringify(x,null,2):String(x)).join(" ")},"*")}catch(e){}};const l=console.log,w=console.warn,e=console.error;console.log=function(){l.apply(console,arguments);s("log",arguments)};console.warn=function(){w.apply(console,arguments);s("warn",arguments)};console.error=function(){e.apply(console,arguments);s("error",arguments)};window.addEventListener("error",ev=>s("error",[ev.message+" (Line "+ev.lineno+")"]))})();${END_SCRIPT}`;
+
+      let processedHtml = annotateHtmlWithLineNumbers(rawHtml);
+
+      if (selectedSection) {
+        if (isolateSectionChk.checked) {
+          const allLines = rawHtml.split("\n");
+          const sliceText = allLines.slice(selectedSection.line - 1, selectedSection.endLine).join("\n");
+          const styleBlocks = (rawHtml.match(/<style[\s\S]*?<\/style>/gi) || []).join("\n");
+          const linkTags = (rawHtml.match(/<link[^>]*rel=["']stylesheet["'][^>]*>/gi) || []).join("\n");
+
+          processedHtml = `<!DOCTYPE html><html><head><meta charset="UTF-8">${linkTags}${styleBlocks}<style>body{padding:16px;outline:3px dashed #3b82f6;outline-offset:-8px;min-height:100vh;}</style></head><body>${sliceText}</body></html>`;
+        } else {
+          const highlightScript = `
+            <style>
+              .__cs_section_highlight__ {
+                outline: 3px solid #2563eb !important;
+                outline-offset: 3px !important;
+                box-shadow: 0 0 0 6px rgba(37, 99, 235, 0.28), 0 8px 24px rgba(0, 0, 0, 0.25) !important;
+                background-color: rgba(59, 130, 246, 0.08) !important;
+                border-radius: 4px;
+                position: relative !important;
+                transition: all 0.2s ease;
+              }
+              .__cs_section_badge__ {
+                position: absolute;
+                top: -22px;
+                left: 0;
+                background: #2563eb;
+                color: #ffffff;
+                font-family: system-ui, -apple-system, sans-serif;
+                font-size: 11px;
+                font-weight: 700;
+                padding: 2px 8px;
+                border-radius: 4px 4px 0 0;
+                z-index: 999999;
+                pointer-events: none;
+                box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+                white-space: nowrap;
+              }
+            </style>
+            <script>
+              (function() {
+                function applySectionHighlight() {
+                  const startLine = ${selectedSection.line};
+                  const endLine = ${selectedSection.endLine};
+                  const targetId = ${JSON.stringify(selectedSection.htmlId || "")};
+                  const targetTag = ${JSON.stringify(selectedSection.htmlTag || "")};
+                  const targetClass = ${JSON.stringify(selectedSection.htmlClass || "")};
+                  const targetText = ${JSON.stringify(selectedSection.textMatch || "")};
+                  const sectionTitle = ${JSON.stringify(selectedSection.title || "Selected Section")};
+
+                  let el = null;
+                  const lineEls = Array.from(document.querySelectorAll("[data-cs-line]"));
+                  el = lineEls.find(n => {
+                    const ln = parseInt(n.getAttribute("data-cs-line"), 10);
+                    return ln >= startLine && ln <= endLine;
+                  });
+
+                  if (!el && targetId) el = document.getElementById(targetId);
+                  if (!el && targetTag && targetClass) el = document.querySelector(targetTag + "." + targetClass);
+                  if (!el && targetTag && targetText) {
+                    el = Array.from(document.querySelectorAll(targetTag)).find(n => n.textContent.trim().includes(targetText));
+                  }
+                  if (!el && targetTag && targetTag !== "style" && targetTag !== "script") {
+                    el = document.querySelector(targetTag);
+                  }
+
+                  if (el) {
+                    el.classList.add("__cs_section_highlight__");
+                    const badge = document.createElement("div");
+                    badge.className = "__cs_section_badge__";
+                    badge.textContent = sectionTitle + " (Ln " + startLine + "–" + endLine + ")";
+                    if (getComputedStyle(el).position === "static") {
+                      el.style.position = "relative";
+                    }
+                    el.appendChild(badge);
+                    el.scrollIntoView({ behavior: "smooth", block: "center" });
+                  }
+                }
+                if (document.readyState === "loading") {
+                  document.addEventListener("DOMContentLoaded", applySectionHighlight);
+                } else {
+                  applySectionHighlight();
+                }
+              })();
+            ${END_SCRIPT}
+          `;
+          processedHtml = processedHtml.includes("</body>")
+            ? processedHtml.replace("</body>", `${highlightScript}</body>`)
+            : processedHtml + highlightScript;
+        }
+      }
+
+      return processedHtml.includes("<head>")
+        ? processedHtml.replace("<head>", `<head>${consoleBridge}`)
+        : consoleBridge + processedHtml;
+    }
+
+    window.addEventListener("message", (e) => {
+      if (e.data && e.data.source === "codestudio-sandbox") {
+        logCounter++;
+        consoleCount.textContent = logCounter;
+        const entry = document.createElement("div");
+        entry.className = `log-entry ${e.data.type}`;
+        entry.textContent = `[${e.data.type.toUpperCase()}] ${e.data.message}`;
+        consoleLogs.appendChild(entry);
+        consoleLogs.scrollTop = consoleLogs.scrollHeight;
+        if (e.data.type === "error") {
+          consoleDrawer.classList.remove("collapsed");
+          consoleToggleIcon.textContent = "▼";
+        }
+      }
+    });
+
+    document.getElementById("consoleToggleHeader").addEventListener("click", (e) => {
+      if (e.target.id === "clearConsoleBtn") return;
+      const isCollapsed = consoleDrawer.classList.toggle("collapsed");
+      consoleToggleIcon.textContent = isCollapsed ? "▲" : "▼";
+    });
+
+    document.getElementById("clearConsoleBtn").addEventListener("click", () => {
+      consoleLogs.innerHTML = "";
+      logCounter = 0;
+      consoleCount.textContent = "0";
+    });
+
+    // Line selection & gutter
     const selectedLineSet = new Set();
     const selectionActionBar = document.getElementById("selectionActionBar");
     const selectedLinesMsg = document.getElementById("selectedLinesMsg");
@@ -1004,8 +1312,8 @@
       codeEditor.value = lines.join("\n");
       showStatus(`Deleted ${sorted.length} line(s)`);
       clearLineSelection();
-      updateLineNumbers();
       parseOutline();
+      updateLineNumbers();
       updatePreview();
       pushHistory();
     });
@@ -1014,19 +1322,28 @@
       const lines = codeEditor.value.split("\n");
       const total = lines.length || 1;
       let gutterHTML = "";
+      let bgHTML = "";
+
+      const startSec = selectedSection ? selectedSection.line : -1;
+      const endSec = selectedSection ? selectedSection.endLine : -1;
 
       for (let i = 1; i <= total; i++) {
         const isSelected = selectedLineSet.has(i) ? " selected" : "";
-        const isSectionLine = (selectedSection && selectedSection.line === i) ? " active-section-line" : "";
-        gutterHTML += `
-          <div class="gutter-row${isSelected}${isSectionLine}" data-line="${i}">
-            <div class="line-circle" title="Select line ${i}"></div>
-            <div class="line-num">${i}</div>
-          </div>
-        `;
+        const isInSection = (i >= startSec && i <= endSec);
+        const secClass = isInSection ? " in-selected-section" : "";
+        gutterHTML += `<div class="gutter-row${isSelected}${secClass}" data-line="${i}"><div class="line-circle"></div><div class="line-num">${i}</div></div>`;
+
+        if (isInSection) {
+          const edgeClass = (i === startSec || i === endSec) ? "active-sec-bg" : "active-sec-mid";
+          bgHTML += `<div class="bg-line ${edgeClass}"></div>`;
+        } else {
+          bgHTML += `<div class="bg-line"></div>`;
+        }
       }
       lineGutter.innerHTML = gutterHTML;
+      lineHighlightBackdrop.innerHTML = bgHTML;
       lineGutter.scrollTop = codeEditor.scrollTop;
+      lineHighlightBackdrop.scrollTop = codeEditor.scrollTop;
 
       selectedLineSet.forEach(num => {
         if (num > total) selectedLineSet.delete(num);
@@ -1049,6 +1366,7 @@
 
     codeEditor.addEventListener("scroll", () => {
       lineGutter.scrollTop = codeEditor.scrollTop;
+      lineHighlightBackdrop.scrollTop = codeEditor.scrollTop;
     });
 
     codeEditor.addEventListener("input", () => {
@@ -1058,6 +1376,7 @@
       clearTimeout(window.previewTimeout);
       window.previewTimeout = setTimeout(() => {
         parseOutline();
+        updateLineNumbers();
         updatePreview();
       }, 350);
     });
@@ -1075,8 +1394,9 @@
       for (let i = 0; i < targetLineNumber - 1; i++) charIndex += lines[i].length + 1;
       if (shouldFocusEditor) codeEditor.focus();
       codeEditor.setSelectionRange(charIndex, charIndex + lines[targetLineNumber - 1].length);
-      codeEditor.scrollTop = Math.max(0, (targetLineNumber - 4) * 21);
+      codeEditor.scrollTop = Math.max(0, (targetLineNumber - 4) * 22);
       lineGutter.scrollTop = codeEditor.scrollTop;
+      lineHighlightBackdrop.scrollTop = codeEditor.scrollTop;
       updateCursorInfo();
     }
 
@@ -1085,9 +1405,7 @@
       if (line) goToLine(parseInt(line, 10), true);
     });
 
-    // ==========================================
-    // FIXED FIND & REPLACE (KEEPS INPUT FOCUS)
-    // ==========================================
+    // Find & Replace
     function openSearch() {
       searchPanel.style.display = "flex";
       findInput.focus();
@@ -1137,15 +1455,13 @@
       const startIndex = matchIndices[currentMatchIndex];
       const matchLen = findInput.value.length;
 
-      // Only focus editor if explicitly requested; otherwise keep user typing inside findInput!
-      if (stealFocus) {
-        codeEditor.focus();
-      }
+      if (stealFocus) codeEditor.focus();
       codeEditor.setSelectionRange(startIndex, startIndex + matchLen);
 
       const linesBefore = codeEditor.value.substring(0, startIndex).split("\n").length;
-      codeEditor.scrollTop = Math.max(0, (linesBefore - 5) * 21);
+      codeEditor.scrollTop = Math.max(0, (linesBefore - 5) * 22);
       lineGutter.scrollTop = codeEditor.scrollTop;
+      lineHighlightBackdrop.scrollTop = codeEditor.scrollTop;
       updateCursorInfo();
     }
 
@@ -1188,8 +1504,8 @@
       const rep = replaceInput.value;
 
       codeEditor.setRangeText(rep, start, start + len, "select");
-      updateLineNumbers();
       parseOutline();
+      updateLineNumbers();
       updatePreview();
       pushHistory();
       performFind(false);
@@ -1201,15 +1517,14 @@
       if (!term) return;
       const regex = new RegExp(term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "gi");
       codeEditor.value = codeEditor.value.replace(regex, replaceInput.value);
-      updateLineNumbers();
       parseOutline();
+      updateLineNumbers();
       updatePreview();
       pushHistory();
       performFind(false);
       findInput.focus();
     });
 
-    // Global Keyboard Shortcuts
     window.addEventListener("keydown", (e) => {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "f") {
         e.preventDefault();
@@ -1234,7 +1549,6 @@
       }
     });
 
-    // Smart Tab, Enter Auto-Indent & Bracket Auto-Close
     const PAIRS = { "{": "}", "(": ")", "[": "]", '"': '"', "'": "'" };
     codeEditor.addEventListener("keydown", (e) => {
       const start = codeEditor.selectionStart;
@@ -1265,7 +1579,6 @@
       }
     });
 
-    // Versioning & Preview
     function updateVersionDisplay() {
       const versionStr = `v${major}.${minor}`;
       versionBadge.textContent = versionStr;
@@ -1289,7 +1602,6 @@
       setTimeout(() => { statusText.textContent = ""; }, 4000);
     }
 
-    // Google Apps Script Drive Management
     gasUrlInput.value = localStorage.getItem("gas_sync_url") || "";
     gasUrlInput.addEventListener("change", () => {
       localStorage.setItem("gas_sync_url", gasUrlInput.value.trim());
@@ -1323,7 +1635,6 @@
       }
     });
 
-    // Drive Modal
     const driveModal = document.getElementById("driveModal");
     const driveLoadingMsg = document.getElementById("driveLoadingMsg");
     const driveFileTable = document.getElementById("driveFileTable");
@@ -1356,12 +1667,12 @@
           data.files.forEach(f => {
             const tr = document.createElement("tr");
             tr.innerHTML = `
-              <td><strong>${f.name}</strong></td>
+              <td><strong>${escapeHtml(f.name)}</strong></td>
               <td>${new Date(f.updated).toLocaleString()}</td>
               <td>${(f.size / 1024).toFixed(1)} KB</td>
               <td style="text-align: right;">
-                <button class="btn-edit" data-id="${f.id}" data-name="${f.name}">Edit</button>
-                <button class="btn-delete" data-id="${f.id}" data-name="${f.name}">Delete</button>
+                <button class="btn-edit" data-id="${escapeHtml(f.id)}" data-name="${escapeHtml(f.name)}">Edit</button>
+                <button class="btn-delete" data-id="${escapeHtml(f.id)}" data-name="${escapeHtml(f.name)}">Delete</button>
               </td>
             `;
             driveFileListBody.appendChild(tr);
@@ -1391,8 +1702,8 @@
                 if (baseMatch) baseNameInput.value = baseMatch;
 
                 updateVersionDisplay();
-                updateLineNumbers();
                 parseOutline();
+                updateLineNumbers();
                 updatePreview();
                 pushHistory();
                 showStatus(`Loaded: ${fileName}`);
@@ -1435,14 +1746,13 @@
       }
     }
 
-    // Initialization + Restore Autosave
     const savedDraft = localStorage.getItem("codestudio_autosave");
     if (savedDraft) {
       codeEditor.value = savedDraft;
     }
     updateVersionDisplay();
-    updateLineNumbers();
     parseOutline();
+    updateLineNumbers();
     updatePreview();
     pushHistory();
   </script>
